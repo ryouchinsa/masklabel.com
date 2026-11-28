@@ -5,7 +5,6 @@
 :root{--bg:#eef1f6;--panel:#fff;--ink:#101828;--muted:#4b5565;--line:#d5dbe6;--violet:#5b3df5;--mint:#0f9e82;--btn-text:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1320;--panel:#171e2e;--ink:#eef1f8;--muted:#a3adc2;--line:#2a3348;--violet:#8f7bff;--mint:#2fd1b0;--btn-text:#0e1320}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Bricolage Grotesque",system-ui,-apple-system,"Hiragino Sans",sans-serif}
 a{color:var(--violet)}
 a:focus-visible,.btn:focus-visible{outline:3px solid var(--violet);outline-offset:3px}

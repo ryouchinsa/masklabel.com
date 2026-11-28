@@ -1,6 +1,5 @@
-/* The help page is very long: jump straight to a section instead of animating the whole way
-   (style.css sets smooth scrolling for the other pages). The sticky site header and --hdr come from style.css. */
-html{scroll-behavior:auto}
+/* The help page is very long, so jumping to a section is instant (no scroll animation anywhere on the site).
+   The sticky site header and --hdr come from style.css. */
 .help{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:start;padding-bottom:48px}
 .toc{position:sticky;top:calc(var(--hdr) + 16px);max-height:calc(100vh - var(--hdr) - 32px);overflow:auto;font-size:.92rem;padding-right:8px}
 .toc input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;margin-bottom:12px}

@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="style.css">
 <title>Privacy Policy – MaskLabel</title></head><body><div class="wrap">
-<header class="top"><a class="brand" href="/"><img src="logo.png" width="32" height="32" alt="">MaskLabel</a><nav><a href="/#features">Features</a><a href="/#pricing">Pricing</a><a href="help.html">Help</a><a href="support.html">Support</a></nav></header>
+<header class="top"><a class="brand" href="/"><img src="logo.png" width="32" height="32" alt="">MaskLabel</a><nav><a href="/#pricing">Pricing</a><a href="help.html">Help</a><a href="support.html">Support</a></nav></header>
 <main class="prose">
 <h1>Privacy Policy</h1>
-<p>Last updated: November 26, 2026</p>
+<p>Last updated: November 29, 2026</p>
 <h2>Your images and annotations stay on your Mac</h2>
 <p>MaskLabel runs SAM3 locally on your Mac with MLX. Your images, masks, class names and datasets are not uploaded to our servers, and we do not receive copies of them.</p>
 <h2>One-time model download</h2>
-<p>The first time you start MaskLabel, it downloads the SAM3 model from Hugging Face (huggingface.co). Only the model is downloaded. No image, mask or dataset is sent. As with any download, Hugging Face can see your IP address. After this, the model loads from your Mac.</p>
+<p>The first time you start MaskLabel, it downloads the SAM3 model from Hugging Face (huggingface.co). If Hugging Face can't be reached, it downloads the same file from GitHub (github.com) instead. Only the model is downloaded. No image, mask or dataset is sent. As with any download, the server you download from (Hugging Face or GitHub) can see your IP address. After this, the model loads from your Mac.</p>
 <h2>Importing an Ultralytics NDJSON dataset</h2>
 <p>If you import an Ultralytics NDJSON dataset file, MaskLabel downloads each image from the web address listed in that file and saves it on your Mac. These requests go to the servers that host those images, which can see your IP address. This happens only when you choose to import such a file. Nothing is uploaded: no image, mask or annotation is sent anywhere.</p>
 <h2>Data we collect</h2>
