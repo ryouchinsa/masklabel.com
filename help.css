@@ -37,5 +37,6 @@ details>*:not(summary){margin-left:14px;margin-right:14px}
 details>p:first-of-type,details>ul:first-of-type,details>ol:first-of-type{margin-top:12px}
 @media (max-width:860px){.help{grid-template-columns:1fr;gap:16px}.toc{position:static;max-height:none}}/* Screenshots in the help topics */
 .shot{margin:4px 0 20px}
+.shot video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:10px;border:1px solid var(--line)}
 .shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 .shot figcaption{font-size:.88rem;color:var(--muted);margin-top:8px;line-height:1.45}

@@ -10,6 +10,11 @@
 <!-- Generated from HelpWindow.swift by generate_help.py - edit the Swift file, then re-run the script. -->
 <h1>MaskLabel Help</h1>
 <section class="topic" id="welcome"><h2>Welcome</h2><p>MaskLabel is an interactive image-segmentation and annotation tool built on SAM3. It runs entirely on-device — nothing about an image or its masks ever leaves this Mac. The only thing it downloads is the SAM3 model, once, the first time you start it. It needs a Mac with Apple silicon and macOS 14 or later.</p>
+<figure class="shot"><video controls muted loop playsinline preload="metadata" poster="masklabel_poster.webp" width="1920" height="1080" aria-label="MaskLabel demo video: the live mask preview follows the mouse, and masks appear as you click">
+<source src="masklabel_web.webm" type="video/webm">
+<source src="masklabel_web.mp4" type="video/mp4">
+Your browser can't play this video.
+</video></figure>
 <ol><li><p><strong>Open</strong> <a href="#opening">an image or a folder</a>.</p></li><li><p><strong>Click</strong> <a href="#segmenting">the things you want to label</a>.</p></li><li><p><strong>Name</strong> them in <a href="#naming">the Annotation Editor</a>.</p></li><li><p><strong>Save</strong> with <kbd>⌘S</kbd> (<a href="#saving">how saving works</a>).</p></li></ol>
 <aside class="note"><b>Note</b><p><strong>First launch:</strong> MaskLabel downloads the SAM3 model once, as soon as it starts, so connect to the internet and leave the app open. The status bar shows the progress, and clicking to mask and Find Objects work once it finishes. If it fails, the toolbar shows the reason and a Retry button (<a href="#first-launch-download">what to do if it fails</a>). After that the model loads from disk in a moment.</p></aside>
 <aside class="tip"><b>Tip</b><p>Use the sidebar to jump to any topic later. Customize shortcuts with the toolbar's Customize Shortcuts button; the fixed ones are listed at the bottom of that panel and under Reference ▸ Keyboard Shortcuts.</p></aside></section>
