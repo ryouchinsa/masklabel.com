@@ -11,7 +11,11 @@
 <a class="btn" href="https://apps.apple.com/app/id6838575259">Download on the Mac App Store</a>
 <p class="note">Requires a Mac with Apple silicon and macOS 14 or later. Works with COCO and YOLO datasets. The SAM3 model downloads once, the first time you start the app.</p>
 </div>
-<img class="demo" src="hero.webp" width="1100" height="688" alt="MaskLabel refining a zebra polygon with a box prompt: the green live preview shows what SAM will add before you apply it">
+<video class="demo" id="demo" autoplay muted loop playsinline preload="metadata" poster="masklabel_poster.webp" width="1920" height="1080" aria-label="MaskLabel demo: the live mask preview follows the mouse, and masks appear as you click">
+<source src="masklabel_web.webm" type="video/webm">
+<source src="masklabel_web.mp4" type="video/mp4">
+<img src="hero.webp" width="1100" height="688" alt="MaskLabel refining a zebra polygon with a box prompt: the green live preview shows what SAM will add before you apply it">
+</video>
 </div>
 
 <section id="features"><h2>Built for labeling segmentation masks</h2>
@@ -32,4 +36,6 @@
 <div><h3>Pro</h3><p>Adds the AI tools that run across a whole folder: Find Objects in Folder and Refine Boxes. Buy once for $99.99 and keep it for good, or subscribe for $5.99 a month (the first 2 weeks are free) or $39.99 a year. Available on the Mac App Store; prices are in US dollars and may differ by country.</p></div>
 </div></section>
 <footer><span>© 2026 MaskLabel</span><span><a href="/help">Help</a> &nbsp; <a href="/privacy">Privacy Policy</a> &nbsp; <a href="/support">Support</a></span></footer>
-</div></body></html>
+</div>
+<script>var v=document.getElementById("demo");if(v&&window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.pause();v.removeAttribute("autoplay");v.setAttribute("controls","")}</script>
+</body></html>
