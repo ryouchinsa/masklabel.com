@@ -40,3 +40,10 @@ details>p:first-of-type,details>ul:first-of-type,details>ol:first-of-type{margin
 .shot video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:10px;border:1px solid var(--line)}
 .shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 .shot figcaption{font-size:.88rem;color:var(--muted);margin-top:8px;line-height:1.45}
+
+/* "On this page": the subheadings of a long topic, as in the app */
+.onpage{margin:0 0 20px;padding:12px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.onpage p{margin:0 0 6px;font-size:.85rem;color:var(--muted)}
+.help .onpage ul{list-style:none;margin:0;padding:0}
+.onpage li{margin:0}
+.onpage a{display:block;padding:3px 0;font-size:.95rem}
