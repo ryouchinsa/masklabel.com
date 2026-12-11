@@ -4,6 +4,7 @@
     python3 generate_help.py [path/to/MaskLabel]          (default: ../MaskLabel)
 
 Reads  HelpWindow.swift            (the `HelpContent.topics` list: the single source of the help text)
+       Sam3VideoPredictor.swift    (Models/, `classBatchSize`: the "up to N classes at a time" number)
        AppKeyboardShortcuts.swift  (the "Fixed shortcuts" list)
        SampleLedger allowance      (MaskLabelPro.swift, the "25 images" number)
 Writes help.html next to this script. Only the topics and the left-hand topic list are regenerated; the page head,
@@ -79,8 +80,16 @@ def tokenize(src):
     return tokens
 
 
+# Values the Swift help text interpolates (`\\(Name)`), read from the app's sources in main().
+SUBSTITUTIONS = {}
+
+
 def swift_string(raw, allowance):
     raw = raw.replace("\\(SampleLedger.allowance)", str(allowance))
+    for name, value in SUBSTITUTIONS.items():
+        raw = raw.replace("\\(" + name + ")", str(value))
+    if "\\(" in raw:   # an interpolation this script doesn't know would end up on the page as code text
+        print("WARNING: unresolved interpolation in help text:", raw[raw.index("\\("):][:60], file=sys.stderr)
     return re.sub(r"\\(.)", lambda m: {"n": "\n"}.get(m.group(1), m.group(1)), raw)
 
 
@@ -247,6 +256,8 @@ def main():
     start = swift.index("private enum HelpContent")
     region = swift[start:swift.index("\n}\n", start)]
     allowance = int(re.search(r"static let allowance = (\d+)", (APP / "MaskLabelPro.swift").read_text(encoding="utf-8")).group(1))
+    SUBSTITUTIONS["Sam3VideoPredictor.classBatchSize"] = int(re.search(
+        r"static let classBatchSize = (\d+)", (APP / "Models" / "Sam3VideoPredictor.swift").read_text(encoding="utf-8")).group(1))
     shortcuts = (APP / "AppKeyboardShortcuts.swift").read_text(encoding="utf-8")
     block = shortcuts[shortcuts.index("static let fixed"):]
     block = block[:block.index("\n    ]")]
