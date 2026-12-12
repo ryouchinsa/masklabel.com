@@ -1,25 +1,31 @@
 #!/usr/bin/env python3
 """Rebuild help.html from the app's help text, so the website can never drift from the in-app Help.
 
-    python3 generate_help.py [path/to/MaskLabel]          (default: ../MaskLabel)
+    python3 Tools/generate_help.py [path/to/MaskLabel]          (default: ../MaskLabel; writes ../masklabel.com/help.html)
 
 Reads  HelpWindow.swift            (the `HelpContent.topics` list: the single source of the help text)
        Sam3VideoPredictor.swift    (Models/, `classBatchSize`: the "up to N classes at a time" number)
        AppKeyboardShortcuts.swift  (the "Fixed shortcuts" list)
        SampleLedger allowance      (MaskLabelPro.swift, the "25 images" number)
-Writes help.html next to this script. Only the topics and the left-hand topic list are regenerated; the page head,
+Writes masklabel.com/help.html (the script lives in Tools/, outside the published site folder). Only the topics and the left-hand topic list are regenerated; the page head,
 the header and the footer are kept from the existing help.html.
+Also writes the app's own copy of the same page: MaskLabel/Resources/Help/index.html (no site header or footer), and copies the site's
+style.css, help.css, help.js, fonts, screenshots and poster next to it, so the Help window in the app (a WKWebView) is the same page as the website.
+help-app.css and help-app.js in that folder are the only hand-written files there (app-only layout tweaks and the bridge to the Help window).
 
 Alt texts of screenshots are not in the Swift file, so they live in IMAGE_ALT below. A screenshot with no entry
 falls back to its caption (and a warning is printed).
 """
 import html
 import re
+import shutil
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+SITE = HERE.parent / "masklabel.com"      # the website folder; help.html is read from and written to it
 APP = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "MaskLabel"
+APP_HELP = APP / "Resources" / "Help"   # the app's copy of the help page (a folder reference in the Xcode project)
 
 IMAGE_ALT = {
     "live_polygon_create": "MaskLabel with a green live mask preview over a zebra and the Annotation Editor open",
@@ -46,6 +52,11 @@ VIDEO = ('<figure class="shot"><video controls muted loop playsinline preload="m
          'width="1920" height="1080" aria-label="MaskLabel demo video: the live mask preview follows the mouse, and masks appear as you click">\n'
          '<source src="masklabel_web.webm" type="video/webm">\n<source src="masklabel_web.mp4" type="video/mp4">\n'
          "Your browser can't play this video.\n</video></figure>")
+
+# In the app the demo is the clip bundled with it (Resources/help_demo.mp4, one level above Help/).
+APP_VIDEO = ('<figure class="shot"><video controls muted loop playsinline preload="metadata" poster="masklabel_poster.webp" '
+             'width="1920" height="1080" aria-label="MaskLabel demo video: the live mask preview follows the mouse, and masks appear as you click">\n'
+             '<source src="../help_demo.mp4" type="video/mp4">\nThe video is not available.\n</video></figure>')
 
 
 # ---------------------------------------------------------------- reading the Swift DSL
@@ -224,7 +235,7 @@ def inline(text):
     return "".join(out)
 
 
-def render(block):
+def render(block, app=False):
     kind, a = block
     if kind == "body":
         return f"<p>{inline(a[0])}</p>"
@@ -238,9 +249,9 @@ def render(block):
     if kind == "code":
         return f"<pre><code>{html.escape(a[0], quote=False)}</code></pre>"
     if kind == "details":
-        return f"<details><summary>{inline(a[0])}</summary>" + "".join(render(b) for b in a[1]) + "</details>"
+        return f"<details><summary>{inline(a[0])}</summary>" + "".join(render(b, app) for b in a[1]) + "</details>"
     if kind == "video":
-        return VIDEO
+        return APP_VIDEO if app else VIDEO
     if kind == "image":
         name = a[0]
         if name not in IMAGE_ALT:
@@ -266,7 +277,7 @@ def main():
 
     topics = Parser(tokenize(region), allowance, fixed).topics()
 
-    page = (HERE / "help.html").read_text(encoding="utf-8")
+    page = (SITE / "help.html").read_text(encoding="utf-8")
     head = page[:page.index('<aside class="toc"')]
     tail = page[page.index("</main>"):]
 
@@ -280,21 +291,97 @@ def main():
         toc_html.append(f'<li><a href="#{t["id"]}">{html.escape(t["title"])}</a></li>')
     toc_html.append("</ul></aside>")
 
-    sections = []
+    sections, app_sections = [], []
     for t in topics:
         body = "\n".join(render(b) for b in t["blocks"])
+        app_body = "\n".join(render(b, True) for b in t["blocks"])
         heads = [b[1] for b in t["blocks"] if b[0] == "heading"]
         if len(heads) >= 2:     # same rule as the app's "On this page" list
             links = "".join(f'<li><a href="#{a}">{inline(x)}</a></li>' for x, a in heads)
             nav = f'<nav class="onpage" aria-label="On this page"><p>On this page</p><ul>{links}</ul></nav>'
             body = nav + "\n" + body
+            app_body = nav + "\n" + app_body
         sections.append(f'<section class="topic" id="{t["id"]}"><h2>{html.escape(t["title"])}</h2>{body}</section>')
+        app_sections.append(f'<section class="topic" id="{t["id"]}"><h2>{html.escape(t["title"])}</h2>{app_body}</section>')
 
     out = (head + "".join(toc_html) + "\n<main>\n"
            "<!-- Generated from HelpWindow.swift by generate_help.py - edit the Swift file, then re-run the script. -->\n"
            "<h1>MaskLabel Help</h1>\n" + "\n".join(sections) + "\n" + tail)
-    (HERE / "help.html").write_text(out, encoding="utf-8")
+    (SITE / "help.html").write_text(out, encoding="utf-8")
     print(f"{len(topics)} topics, {sum(len(t['blocks']) for t in topics)} blocks, {len(out)//1024} KB")
+    ok = check(out)
+    write_app_page("".join(toc_html), app_sections)
+    if not (ok and check_app()):
+        sys.exit(1)
+
+
+APP_HEAD = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">'
+            '<title>MaskLabel Help</title>'
+            '<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="help.css"><link rel="stylesheet" href="help-app.css">'
+            '</head><body><div class="wrap"><div class="help">\n')
+APP_TAIL = '\n</main>\n</div></div>\n<script src="help.js"></script><script src="help-app.js"></script>\n</body></html>\n'
+
+
+def sync(src, dst):
+    """Copies src to dst when they differ."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if not dst.exists() or dst.read_bytes() != src.read_bytes():
+        shutil.copyfile(src, dst)
+
+
+def write_app_page(toc, sections):
+    """MaskLabel/Resources/Help/: the same page as help.html, without the site header and footer, plus the files it uses."""
+    APP_HELP.mkdir(parents=True, exist_ok=True)
+    page = (APP_HEAD + toc + "\n<main>\n<!-- Generated from HelpWindow.swift by generate_help.py - edit the Swift file, then re-run the script. -->\n"
+            "<h1>MaskLabel Help</h1>\n" + "\n".join(sections) + APP_TAIL)
+    (APP_HELP / "index.html").write_text(page, encoding="utf-8")
+    for name in ("style.css", "help.css", "help.js", "masklabel_poster.webp"):
+        sync(SITE / name, APP_HELP / name)
+    for font in (SITE / "fonts").glob("*.woff2"):
+        sync(font, APP_HELP / "fonts" / font.name)
+    shots = {p.name for p in (SITE / "img" / "help").glob("*.webp")}
+    for name in shots:
+        sync(SITE / "img" / "help" / name, APP_HELP / "img" / "help" / name)
+    for stale in (APP_HELP / "img" / "help").glob("*.webp"):     # a screenshot removed from the site goes from the app too
+        if stale.name not in shots:
+            stale.unlink()
+    print(f"app page written: {APP_HELP / 'index.html'}")
+
+
+def check_app():
+    """The app's copy must be complete: every file the page loads is there (a missing one would show as a broken page)."""
+    page = (APP_HELP / "index.html").read_text(encoding="utf-8")
+    problems = []
+    for need in ("help-app.css", "help-app.js"):
+        if not (APP_HELP / need).exists():
+            problems.append(f"missing hand-written file: {APP_HELP / need}")
+    for ref in sorted(set(re.findall(r'(?:src|href|poster)="((?:img|fonts)/[^"]+|[\w-]+\.(?:css|js|webp))"', page))):
+        if not (APP_HELP / ref).exists():
+            problems.append(f"the app page uses a file that is not in {APP_HELP}: {ref}")
+    for p in problems:
+        print("ERROR:", p, file=sys.stderr)
+    if not problems:
+        print("checks passed: the app page has every file it uses")
+    return not problems
+
+
+def check(page):
+    """Fails the run when the page links to a missing anchor or shows a screenshot that is missing on the web."""
+    problems = []
+    ids = set(re.findall(r'id="([^"]+)"', page))
+    for target in sorted(set(re.findall(r'href="#([^"]+)"', page))):
+        if target not in ids:
+            problems.append(f"link to a missing anchor: #{target}")
+    for src in sorted(set(re.findall(r'src="(img/help/[^"]+\.webp)"', page))):
+        name = Path(src).stem
+        if not (SITE / src).exists():
+            problems.append(f"missing web image: {src}")
+    for p in problems:
+        print("ERROR:", p, file=sys.stderr)
+    if not problems:
+        print("checks passed: anchors resolve, screenshots exist on the web")
+    return not problems
 
 
 if __name__ == "__main__":

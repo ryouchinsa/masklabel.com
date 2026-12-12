@@ -25,7 +25,7 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padd
 pre code{border:0;padding:0;background:none}
 .menu{font-weight:600}
 aside.note,aside.tip{margin:0 0 16px;padding:12px 16px;border-radius:10px;border:1px solid var(--line);border-left-width:4px;background:var(--panel)}
-aside.note{border-left-color:var(--violet)}
+aside.note{border-left-color:var(--violet);font-size:inherit;color:inherit;margin-top:0}   /* style.css has a small grey .note caption style for the home page; the callout must not pick it up */
 aside.tip{border-left-color:var(--mint)}
 aside b{display:block;margin-bottom:4px}
 aside p:last-child{margin-bottom:0}
