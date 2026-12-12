@@ -7,10 +7,11 @@ Reads  HelpWindow.swift            (the `HelpContent.topics` list: the single so
        Sam3VideoPredictor.swift    (Models/, `classBatchSize`: the "up to N classes at a time" number)
        AppKeyboardShortcuts.swift  (the "Fixed shortcuts" list)
        SampleLedger allowance      (MaskLabelPro.swift, the "25 images" number)
+Run with --check to write nothing and fail (exit 1) when help.html or the app's copy is out of date with HelpWindow.swift.
 Writes masklabel.com/help.html (the script lives in Tools/, outside the published site folder). Only the topics and the left-hand topic list are regenerated; the page head,
 the header and the footer are kept from the existing help.html.
 Also writes the app's own copy of the same page: MaskLabel/Resources/Help/index.html (no site header or footer), and copies the site's
-style.css, help.css, help.js, fonts, screenshots and poster next to it, so the Help window in the app (a WKWebView) is the same page as the website.
+style.css, help.css, help.js, fonts, screenshots, poster and demo video (masklabel_web.mp4) next to it, so the Help window in the app (a WKWebView) is the same page as the website.
 help-app.css and help-app.js in that folder are the only hand-written files there (app-only layout tweaks and the bridge to the Help window).
 
 Alt texts of screenshots are not in the Swift file, so they live in IMAGE_ALT below. A screenshot with no entry
@@ -24,7 +25,19 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent / "masklabel.com"      # the website folder; help.html is read from and written to it
-APP = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "MaskLabel"
+CHECK_ONLY = "--check" in sys.argv          # python3 generate_help.py --check: write nothing, fail if a generated file is stale
+_paths = [a for a in sys.argv[1:] if not a.startswith("--")]
+APP = Path(_paths[0]) if _paths else HERE.parent / "MaskLabel"
+STALE = []                                   # generated files that differ from what the Swift text produces (--check)
+
+
+def emit(path, text):
+    """Writes `text` to `path`; with --check, only records the file when it is not up to date."""
+    if CHECK_ONLY:
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
+            STALE.append(path)
+    else:
+        path.write_text(text, encoding="utf-8")
 APP_HELP = APP / "Resources" / "Help"   # the app's copy of the help page (a folder reference in the Xcode project)
 
 IMAGE_ALT = {
@@ -53,10 +66,10 @@ VIDEO = ('<figure class="shot"><video controls muted loop playsinline preload="m
          '<source src="masklabel_web.webm" type="video/webm">\n<source src="masklabel_web.mp4" type="video/mp4">\n'
          "Your browser can't play this video.\n</video></figure>")
 
-# In the app the demo is the clip bundled with it (Resources/help_demo.mp4, one level above Help/).
+# In the app the demo is the website's own masklabel_web.mp4, copied next to index.html (the app plays the mp4 only).
 APP_VIDEO = ('<figure class="shot"><video controls muted loop playsinline preload="metadata" poster="masklabel_poster.webp" '
              'width="1920" height="1080" aria-label="MaskLabel demo video: the live mask preview follows the mouse, and masks appear as you click">\n'
-             '<source src="../help_demo.mp4" type="video/mp4">\nThe video is not available.\n</video></figure>')
+             '<source src="masklabel_web.mp4" type="video/mp4">\nThe video is not available.\n</video></figure>')
 
 
 # ---------------------------------------------------------------- reading the Swift DSL
@@ -307,12 +320,19 @@ def main():
     out = (head + "".join(toc_html) + "\n<main>\n"
            "<!-- Generated from HelpWindow.swift by generate_help.py - edit the Swift file, then re-run the script. -->\n"
            "<h1>MaskLabel Help</h1>\n" + "\n".join(sections) + "\n" + tail)
-    (SITE / "help.html").write_text(out, encoding="utf-8")
+    emit(SITE / "help.html", out)
     print(f"{len(topics)} topics, {sum(len(t['blocks']) for t in topics)} blocks, {len(out)//1024} KB")
     ok = check(out)
     write_app_page("".join(toc_html), app_sections)
+    if CHECK_ONLY and STALE:
+        for path in STALE:
+            print(f"STALE: {path}", file=sys.stderr)
+        print("The help pages are out of date with HelpWindow.swift: run  python3 masklabel.com/generate_help.py", file=sys.stderr)
+        sys.exit(1)
     if not (ok and check_app()):
         sys.exit(1)
+    if CHECK_ONLY:
+        print("help pages are up to date")
 
 
 APP_HEAD = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
@@ -325,18 +345,22 @@ APP_TAIL = '\n</main>\n</div></div>\n<script src="help.js"></script><script src=
 
 def sync(src, dst):
     """Copies src to dst when they differ."""
-    dst.parent.mkdir(parents=True, exist_ok=True)
     if not dst.exists() or dst.read_bytes() != src.read_bytes():
-        shutil.copyfile(src, dst)
+        if CHECK_ONLY:
+            STALE.append(dst)
+        else:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
 
 
 def write_app_page(toc, sections):
     """MaskLabel/Resources/Help/: the same page as help.html, without the site header and footer, plus the files it uses."""
-    APP_HELP.mkdir(parents=True, exist_ok=True)
+    if not CHECK_ONLY:
+        APP_HELP.mkdir(parents=True, exist_ok=True)
     page = (APP_HEAD + toc + "\n<main>\n<!-- Generated from HelpWindow.swift by generate_help.py - edit the Swift file, then re-run the script. -->\n"
             "<h1>MaskLabel Help</h1>\n" + "\n".join(sections) + APP_TAIL)
-    (APP_HELP / "index.html").write_text(page, encoding="utf-8")
-    for name in ("style.css", "help.css", "help.js", "masklabel_poster.webp"):
+    emit(APP_HELP / "index.html", page)
+    for name in ("style.css", "help.css", "help.js", "masklabel_poster.webp", "masklabel_web.mp4"):
         sync(SITE / name, APP_HELP / name)
     for font in (SITE / "fonts").glob("*.woff2"):
         sync(font, APP_HELP / "fonts" / font.name)
@@ -345,15 +369,19 @@ def write_app_page(toc, sections):
         sync(SITE / "img" / "help" / name, APP_HELP / "img" / "help" / name)
     for stale in (APP_HELP / "img" / "help").glob("*.webp"):     # a screenshot removed from the site goes from the app too
         if stale.name not in shots:
-            stale.unlink()
-    print(f"app page written: {APP_HELP / 'index.html'}")
+            if CHECK_ONLY:
+                STALE.append(stale)
+            else:
+                stale.unlink()
+    if not CHECK_ONLY:
+        print(f"app page written: {APP_HELP / 'index.html'}")
 
 
 def check_app():
     """The app's copy must be complete: every file the page loads is there (a missing one would show as a broken page)."""
     page = (APP_HELP / "index.html").read_text(encoding="utf-8")
     problems = []
-    for need in ("help-app.css", "help-app.js"):
+    for need in ("help-app.css", "help-app.js", "masklabel_web.mp4", "masklabel_poster.webp"):
         if not (APP_HELP / need).exists():
             problems.append(f"missing hand-written file: {APP_HELP / need}")
     for ref in sorted(set(re.findall(r'(?:src|href|poster)="((?:img|fonts)/[^"]+|[\w-]+\.(?:css|js|webp))"', page))):
