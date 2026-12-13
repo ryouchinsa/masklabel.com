@@ -58,17 +58,27 @@ IMAGE_ALT = {
     "browse_images_search_export": "Export Filtered Images to COCO sheet over the Image Browser, with the split ratio, options and Export button",
     "browse_images_search_1": "Image Browser thumbnail grid of zebra images with green mask overlays",
     "customize_shortcuts": "MaskLabel with the Customize Shortcuts panel open on the right, listing each action with its shortcut key",
+    "open_recent": "The Open Recent list over a zebra image, with each folder's image counts and split",
+    "annotation_editor": "The Annotation Editor with ze typed in the name field and the class list narrowed to zebra, Zenometridae and zeolite, each with its class number",
+    "layers_table": "The Layers table on a cell image: many rows named cell, each with a sparkles button and an eye icon, with Convert Boxes with AI below",
+    "classes_unused": "The Classes list with its colors, and the Unused Classes list below it with Remove All and a Find Objects with AI button",
+    "display_options": "The Display Options panel with the Image sliders, the Masks settings and the Behavior switches, beside a donut photo",
+    "edit_split": "The Image Browser in Edit Split mode, filtered to zebra, with eight selected images framed in blue and the selection bar above the grid",
+    "export_yolo_sheet": "The Export to YOLO sheet over the Image Browser, with the split ratio bar, the options and the Export button",
+    "find_objects_folder_done1": "Find Objects in Folder Done screen with the totals, a skipped image that was open with unsaved edits, and a greyed-out Run Again button",
+    "find_objects_folder_done2": "The same Done screen after the image was saved, with the Run Again on 1 Image button available",
+    "find_objects_folder_done3": "The Done screen after Run Again: one image searched, with its SAM features taken from the cache",
     "in_app_purchases": "The MaskLabel Pro window: what is free, what Pro adds, the monthly, yearly and one-time plans, and Restore Purchases",
 }
 
 VIDEO = ('<figure class="shot"><video controls muted loop playsinline preload="metadata" poster="masklabel_poster.webp" '
-         'width="1920" height="1080" aria-label="MaskLabel demo video: the live mask preview follows the mouse, and masks appear as you click">\n'
+         'width="1920" height="1080" aria-label="MaskLabel demo video: the live mask preview follows the mouse, a click makes a polygon, and a box on the SAM tab shows what SAM would add">\n'
          '<source src="masklabel_web.webm" type="video/webm">\n<source src="masklabel_web.mp4" type="video/mp4">\n'
          "Your browser can't play this video.\n</video></figure>")
 
 # In the app the demo is the website's own masklabel_web.mp4, copied next to index.html (the app plays the mp4 only).
 APP_VIDEO = ('<figure class="shot"><video controls muted loop playsinline preload="metadata" poster="masklabel_poster.webp" '
-             'width="1920" height="1080" aria-label="MaskLabel demo video: the live mask preview follows the mouse, and masks appear as you click">\n'
+             'width="1920" height="1080" aria-label="MaskLabel demo video: the live mask preview follows the mouse, a click makes a polygon, and a box on the SAM tab shows what SAM would add">\n'
              '<source src="masklabel_web.mp4" type="video/mp4">\nThe video is not available.\n</video></figure>')
 
 
