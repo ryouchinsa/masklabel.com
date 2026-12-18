@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:title" content="MaskLabel"><meta property="og:description" content="Fast SAM3 instance segmentation annotation for Mac, with live preview and mask refinement. COCO and YOLO import and export."><meta property="og:image" content="https://masklabel.com/og-image.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="style.css">
 <title>MaskLabel – Fast SAM3 instance segmentation annotation for Mac</title>
-<meta name="description" content="MaskLabel is a Mac annotation tool for instance segmentation. SAM3 runs on Apple silicon with MLX, with a live mask preview as you move the mouse. Import and export COCO and YOLO.">
+<meta name="description" content="MaskLabel is a Mac annotation tool for instance segmentation. SAM3 runs on Apple silicon with MLX, with a live mask preview as you move the mouse. Import and export COCO and YOLO, and prepare images ahead of time so each one opens instantly.">
 <link rel="canonical" href="https://masklabel.com/"></head><body><div class="wrap">
 <header class="top"><a class="brand" href="/"><img src="logo.png" width="32" height="32" alt="">MaskLabel</a><nav><a href="/#pricing">Pricing</a><a href="/help">Help</a><a href="/support">Support</a></nav></header>
 <div class="hero">
@@ -22,7 +22,7 @@
 <div class="grid">
 <div><h3>Live preview as you move</h3><p>The mask preview follows your mouse before you click: about 20 frames per second on a 4965×2829 photo on an M1 Mac.</p></div>
 <div><h3>Click, then refine with SAM</h3><p>Add points or drag a box and SAM3 returns the mask. Refine an existing polygon or pixel mask with a single point, several points or a box, and see the change live before you apply it.</p></div>
-<div><h3>Open instantly</h3><p>Add Image Features prepares SAM for a range of images before you start. A bold badge in the Image Browser shows which ones are ready, and a lock keeps them until you remove them.</p></div><div><h3>Find Objects with AI</h3><p>Type a class name, or draw a box around one example. Review the results with a confidence slider, then save the ones you want.</p></div>
+<div><h3>Open every image instantly</h3><p>SAM analyzes an image once, about 3 seconds, and saves the result. Add Image Features, a Pro tool, prepares a whole range before you start, so each image opens ready to label. Every image you open saves its features for free. A bolt in the Image Browser marks the ones that are ready. Lock them to keep them until you remove them, and File ▸ Manage Image Features lists them all.</p></div><div><h3>Whole-folder AI tools</h3><p>Find Objects in Folder searches every image for a class. Refine Boxes with SAM turns the boxes of an imported dataset into polygons or pixel masks. Add Image Features prepares a whole range ahead of time. All three are part of MaskLabel Pro, and Free Mode includes a sample so you can try them on your own data.</p></div><div><h3>Find Objects with AI</h3><p>Type a class name, or draw a box around one example. Review the results with a confidence slider, then save the ones you want.</p></div>
 <div><h3>Pixels and polygon masks</h3><p>Edit with a brush, polygon points or the SAM tab. Simplify polygons to the point count you need, with full undo and redo.</p></div>
 <div><h3>COCO and YOLO</h3><p>Import and export both formats. Train, valid and test splits are kept, and same-named images in different splits stay separate.</p></div>
 <div><h3>Made for large datasets</h3><p>Thousands of class names, hundreds of masks per image, and a fast image browser with thumbnails and split editing.</p></div>
@@ -33,7 +33,7 @@
 <section id="pricing"><h2>Pricing</h2>
 <div class="grid">
 <div><h3>Free mode</h3><p>Label with SAM3, find every object of a class on the current image, edit Polygon and Pixels masks, use the Image Browser, and import and export COCO and YOLO, with no limit on images or masks. It also includes a free sample of 25 images for the folder-wide Pro tools, so you can try them on your own data.</p></div>
-<div><h3>Pro</h3><p>Adds the AI tools that run across a whole folder: Find Objects in Folder and Refine Boxes. Buy once for $99.99 and keep it for good, or subscribe for $5.99 a month (the first 2 weeks are free) or $39.99 a year. Available on the Mac App Store; prices are in US dollars and may differ by country.</p></div>
+<div><h3>Pro</h3><p>Adds the AI tools that run across a whole folder: Find Objects in Folder, Refine Boxes and Add Image Features. Buy once for $99.99 and keep it for good, or subscribe for $5.99 a month (the first 2 weeks are free) or $39.99 a year. Available on the Mac App Store; prices are in US dollars and may differ by country.</p></div>
 </div></section>
 <footer><span>© 2026 MaskLabel</span><span><a href="/help">Help</a> &nbsp; <a href="/privacy">Privacy Policy</a> &nbsp; <a href="/support">Support</a></span></footer>
 </div>
