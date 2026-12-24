@@ -9,7 +9,7 @@
 <h2>Your images and annotations stay on your Mac</h2>
 <p>MaskLabel runs SAM3 locally on your Mac with MLX. Your images, masks, class names and datasets are not uploaded to our servers, and we do not receive copies of them.</p>
 <h2>One-time model download</h2>
-<p>The first time you start MaskLabel, it downloads the SAM3 model from Hugging Face (huggingface.co). If Hugging Face can't be reached, it downloads the same file from GitHub (github.com) instead. Only the model is downloaded. No image, mask or dataset is sent. As with any download, the server you download from (Hugging Face or GitHub) can see your IP address. After this, the model loads from your Mac.</p>
+<p>The first time you start MaskLabel, it asks before downloading the SAM3 model from Hugging Face (huggingface.co). If Hugging Face can't be reached, it downloads the same file from GitHub (github.com) instead. Only the model is downloaded. No image, mask or dataset is sent. As with any download, the server you download from (Hugging Face or GitHub) can see your IP address. After this, the model loads from your Mac.</p>
 <h2>Importing an Ultralytics NDJSON dataset</h2>
 <p>If you import an Ultralytics NDJSON dataset file, MaskLabel downloads each image from the web address listed in that file and saves it on your Mac. These requests go to the servers that host those images, which can see your IP address. This happens only when you choose to import such a file. Nothing is uploaded: no image, mask or annotation is sent anywhere.</p>
 <h2>Data we collect</h2>
