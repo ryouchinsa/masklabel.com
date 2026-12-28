@@ -47,3 +47,6 @@ details>p:first-of-type,details>ul:first-of-type,details>ol:first-of-type{margin
 .help .onpage ul{list-style:none;margin:0;padding:0}
 .onpage li{margin:0}
 .onpage a{display:block;padding:3px 0;font-size:.95rem}
+
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
